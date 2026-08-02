@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var hello = "helloword!"
+        // indexOf方法可以查找字符串中指定的子字符串
+        // 返回值：子字符串的第一个字符的索引，如果不存在，则返回-1
+        // 参数1：要查找的字符串
+        // 参数2：开始查找的索引
+        console.log(hello.indexOf("l"))
+
+        // 如果查找的字符串不存在，则返回-1
+        console.log(hello.indexOf("z"))
+
+        // indexOf方法还可以接受第二个参数，表示从该位置开始向后匹配
+        console.log(hello.indexOf("l", 5))
+    </script>
+</body>
+</html>

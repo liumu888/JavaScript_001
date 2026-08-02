@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box{
+            width: 200px;
+            height: 200px;
+        }
+        .box1{
+            background: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="box" id="root">hello world</div>
+
+    <script>
+        // 获取元素的内容
+        var root = document.getElementById('root')
+        // 修改元素的内容
+        root.id = 'rov'
+        // console.log(root);
+
+        // 修改类名
+        root.className = "box box1"
+
+        // 添加类名
+        root.classList.add('box2')
+
+        // 删除类名
+        root.classList.remove('box1')
+        
+        // 判断类名是否存在
+        console.log(root.classList.contains('box2'));
+
+        // 获取元素的内容,只能获取到第一个元素
+        // console.log(root.innerHTML);
+        
+        // 获取元素的内容,获取获取到所有元素
+        // 注意：返回的是一个类数组对象，不能使用数组的方法
+        // console.log(root.innerText);
+
+        // innerHTML和innerText的区别:
+        // innerHTML可以识别标签，会识别标签的内容，如果是链接可以跳转
+        // innerText会把标签识别成一个字符串，不会识别标签的内容，如果是链接不能跳转
+        var str = "<a href='https://www.baidu.com'>百度</a>"
+        root.innerText = str
+
+    </script>
+</body>
+</html>

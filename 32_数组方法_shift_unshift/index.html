@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var arr = ["hello","world"]
+        // shift方法可以将数组的第一个元素删除
+        var myLngth = arr.shift()
+        // console.log(arr);
+        // console.log(myLngth);
+        
+        var arr1 = ["hello","world"]
+        var item;
+        while(item = arr1.shift()){
+            console.log(item);
+        }
+        console.log(arr1);
+
+        var arr2 = ["hello","world"]
+        // unshift方法可以将元素添加到数组的开头
+        var myLngth1 = arr2.unshift("itbaizhan")
+        // console.log(arr2);
+        // console.log(myLngth1);
+    </script>
+</body>
+</html>

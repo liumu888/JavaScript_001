@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var name = 'itbaizhan'
+        // substr方法可以截取字符串的指定部分
+        // 参数1：开始索引
+        // 参数2：截取的字符个数
+        console.log(name.substr(0, 4))
+        console.log(name);
+
+        // 如果省略第二个参数，则表示字符串一直到原字符串的结束
+        console.log(name.substr(2));
+        
+        // 如果第一个参数的值为负数，则会自动转换为0处理
+        console.log(name.substr(-10, 4))
+        // 如果第二个参数的值为负数，则会自动转换为0处理
+        console.log(name.substr(2, -4))
+    </script>
+</body>
+</html>

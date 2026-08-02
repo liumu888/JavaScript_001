@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="box" id="root">hello world</div>
+
+    <script>
+        // 获取元素的内容
+        var root = document.getElementById('root')
+
+        // 方法一，使用setAttribute方法设置style属性值
+        // root.setAttribute('style','background-color:red;' + 'border:1px solid black;');
+
+        // 方法二，使用style属性设置style属性值
+        // 注意：style属性是一个对象，需要使用点号语法来设置属性值
+        // root.style.width = '200px'
+        // root.style.height = '200px'
+        // root.style.backgroundColor = 'red'
+        // root.style.border = '1px solid black'
+
+        // 方法三，使用style属性设置style属性值
+        // root.style.cssText = 'background-color:red;' + 'border:1px solid black;'
+    </script>
+</body>
+</html>

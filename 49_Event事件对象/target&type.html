@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btn">点击我</button>
+
+    <script>
+        // 1. 获取元素
+        let btn = document.getElementById('btn');
+
+        // Event.Target：事件触发的元素，点击之后直接获取点击的事件元素
+        // btn.onclick = function(e){
+        //     console.log(e.target);
+        // }
+        
+        // Event.type：事件类型，点击事件为click，可以通过这个判断出来是什么事件类型
+        btn.onclick = function(e){
+            console.log(e.type);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var name = "it|sxt|itbaizhan"
+        // split方法第一个参数就是判断是这个参数来继续分割字符串
+        console.log(name.split("|"));
+        
+        var name1 = "s|x|t"
+        // split方法可以将字符串转换为数组
+        console.log(name1.split(""));
+        
+        var name2 = "itbaizhan"
+        // split方法可以将字符串转换为数组
+        console.log(name2.split(""));
+        console.log(name2.split());
+        
+        var name3 = "itbaizhan"
+        // split方法第二个参数是表示限定返回的最大数组长度
+        console.log(name3.split("",5));
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="div">
+        <button id="btn1">按钮</button>
+        <button id="btn2">按钮2</button>
+    </div>
+    <script>
+        // DOM2级事件处理：通过 addEventListener 和 removeEventListener 方法绑定/解绑事件
+        // 特点：1. 同一元素的同一事件可以绑定多个处理函数，按绑定顺序依次触发
+        //       2. 第三个参数可选：true 表示捕获阶段触发，false（默认）表示冒泡阶段触发
+        //       3. 解绑时传入的函数引用必须与绑定时一致（匿名函数无法解绑）
+
+        // 1. 获取 DOM 元素
+        var btn1=document.getElementById("btn1");
+
+        var btn2=document.getElementById("btn2");
+        // 2. 绑定事件处理程序
+        btn1.addEventListener("click",demo1);  // 绑定事件处理程序 demo1
+        btn1.addEventListener("click",demo2);  // 绑定事件处理程序 demo2
+        btn1.addEventListener("click",demo3);  // 绑定事件处理程序 demo3
+
+        btn2.addEventListener("click",demo4);  // 绑定事件处理程序 demo4
+        // 3. 定义事件处理函数
+        function demo1(){
+            alert("DOM2级事件处理程序1")
+        }
+        function demo2(){
+            alert("DOM2级事件处理程序2")
+        }
+        function demo3(){
+            alert("DOM2级事件处理程序3")
+        }
+
+        function demo4(){
+            console.log('hello world')
+        }
+        // 4. 解绑事件处理程序
+        btn1.removeEventListener("click",demo1);  // 移除 demo1，点击按钮时不会弹出 demo1
+        btn1.removeEventListener("click",demo2);  // 移除 demo2，点击按钮时只会依次弹出 demo1 和 demo3
+    </script>
+</body>
+</html>

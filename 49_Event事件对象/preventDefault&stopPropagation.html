@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .root{
+            width: 200px;
+            height: 200px;
+            background-color: pink;
+        }
+        .box{
+            width: 100px;
+            height: 100px;
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <a href="https://www.baidu.com" id="btn">点击跳转</a>
+
+    <div class="root">
+        <div class="box"></div>
+    </div>
+
+    <script>
+        var btn = document.getElementById('btn');
+        var root = document.querySelector('.root');
+        var box = document.querySelector('.box');
+
+        // Event.preventDefault()：阻止事件默认行为，点击链接不跳转
+        btn.onclick = function(e){
+            // e.preventDefault();
+            console.log("阻止这个事件行为成功了");
+        }
+
+        root.onclick = function(e){
+            console.log("点击了根元素");
+        }
+        box.onclick = function(e){
+            // Event.stopPropagation()：阻止事件冒泡，点击盒子元素不会点击根元素
+            // 注意：这个stopPropagation，需要写在盒子元素中，就是根元素的下一位
+            e.stopPropagation();
+            console.log("点击了盒子元素");
+        }
+    </script>
+</body>
+</html>

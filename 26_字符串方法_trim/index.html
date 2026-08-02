@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // trim方法可以去掉字符串首尾的空格
+        var str = "  itbaizhan  "
+        console.log(str);
+        console.log(str.trim());
+
+        // trim方法还可以去掉字符串的制表符
+        var str2 = "\ritbaizhan \t"
+        console.log(str2.trim());
+
+        // es6新增的trim方法，可以去掉字符串首尾的空格
+        console.log(str.trimStart());
+        console.log(str.trimEnd());
+    </script>
+</body>
+</html>

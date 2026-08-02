@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 页面HTML结构：包含一个导航栏和一个空的容器div，用于后续动态插入内容 -->
+    <div class="nav">导航</div>
+    <!-- 空的容器div，id为container，作为动态创建元素的挂载点 -->
+    <div id="container"></div>
+
+    <script>
+        /* ============================================
+           JavaScript document 对象创建元素方法详解
+           ============================================
+           本页面演示 document 对象的三种创建方法及 DOM 操作：
+           
+           一、document.createElement(tagName)
+              - 功能：创建指定 HTML 元素
+              - 参数：tagName 为元素标签名
+              - 返回值：新创建的元素节点
+           
+           二、document.createTextNode(text)
+              - 功能：创建文本节点
+              - 参数：text 为文本内容
+              - 返回值：新创建的文本节点
+           
+           三、document.createAttribute(attributeName)
+              - 功能：创建属性节点
+              - 参数：attributeName 为属性名
+              - 返回值：新创建的属性节点
+           
+           四、DOM 操作方法：
+              - appendChild()：向元素的子节点列表末尾添加新节点
+              - setAttributeNode()：将属性节点添加到元素上
+              - getElementById()：通过 id 获取元素
+           ============================================ */
+
+        // ========== 步骤1：创建元素 ==========
+        // 创建一个 <p> 元素，保存在变量 text 中
+        var text = document.createElement('p')
+        
+        // ========== 步骤2：创建文本节点 ==========
+        // 创建一个文本节点，内容为 "我是一个文本"，保存在变量 content 中
+        var content = document.createTextNode("我是一个文本")
+        
+        // ========== 步骤3：创建属性节点 ==========
+        // 创建一个 id 属性节点，保存在变量 id 中
+        var id = document.createAttribute("id")
+        // 设置属性节点的值为 "root"
+        id.value = "root"
+        
+        // ========== 步骤4：组装元素结构 ==========
+        // 将文本节点 content 添加为 <p> 元素 text 的子节点
+        // 执行后：<p>我是一个文本</p>
+        text.appendChild(content)
+        // 将属性节点 id 添加到 <p> 元素 text 上
+        // 执行后：<p id="root">我是一个文本</p>
+        text.setAttributeNode(id)
+        
+        // 在控制台输出生成的元素，查看其结构
+        console.log(text);
+        
+        // ========== 步骤5：将元素添加到页面 ==========
+        // 通过 id 获取 container 容器元素
+        var container = document.getElementById("container")
+        // 将创建好的 <p> 元素添加到 container 中
+        // 执行后：页面上 container div 内会显示 "我是一个文本"
+        container.appendChild(text)
+</script>
+</body>
+</html>
