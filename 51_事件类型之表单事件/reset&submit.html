@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="myForm" onsubmit="submitHandle">
+        <input type="text" id="username">
+        <button id="resetBth">
+            重置
+        </button>
+        <button>
+            提交
+        </button>
+    </form>
+
+    <script>
+        var resetBth = document.getElementById('resetBth')
+        var myForm = document.getElementById('myForm')
+
+        // 监听事件
+        resetBth.onclick = function(){
+            // 重置表单
+            myForm.reset()
+        }
+
+        function submitHandle(e){
+            console.log("把表单的数据提交给服务器");
+        }
+        
+    </script>
+</body>
+</html>

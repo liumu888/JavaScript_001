@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="username">
+
+    <script>
+        // 获取元素的内容
+        var username = document.getElementById('username')
+        // 监听事件
+        // input事件：当输入框的内容发生变化时触发事件
+        // username.oninput = function(e){
+        //     console.log(e.target.value)
+        // }
+
+        // username.onselect = function(){
+        //     console.log("选中成功");
+        // }
+
+        // change事件：当丢失焦点或者点击回车才会触发
+        username.onchange = function(){
+            console.log("内容发生变化");
+        }
+
+        
+    </script>
+</body>
+</html>
