@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /* ============================================
+           JavaScript 定时器 setTimeout() 与 this 指向问题详解
+           ============================================
+           本页面演示 setTimeout() 定时器的使用，以及定时器回调函数中
+           this 指向丢失的问题和经典解决方案（var that = this）。
+           
+           一、setTimeout() 方法：
+              - 功能：在指定的毫秒数后执行一次回调函数
+              - 语法：setTimeout(callback, delay)
+              - 参数：callback 为回调函数，delay 为延迟毫秒数（1000ms = 1秒）
+           
+           二、this 指向问题：
+              - 普通函数中的 this 由调用方式决定
+              - setTimeout 回调函数中的 this 默认指向 window（全局对象）
+              - 解决方案：在外层用 var that = this 保存正确的 this 引用
+           ============================================ */
+
+        // 声明全局变量 name，用于对比 this 指向问题
+        // 如果定时器回调中直接使用 this.name，会访问到此全局变量
+        // var name = "iwen"
+
+        // // 定义 user 对象，包含 name 属性和 getName 方法
+        // var user = {
+        //     name:"itbaizhan",
+        //     getName:function(){
+        //         // 在 getName 方法内部，this 指向 user 对象（因为通过 user.getName() 调用）
+        //         // 使用 var that = this 保存当前正确的 this 引用
+        //         // 这样在 setTimeout 的回调函数中就能通过 that 访问到 user 对象
+        //         // 原因：定时器回调函数是普通函数，其 this 默认指向 window，而非 user
+        //         var that = this
+        //         // 设置定时器，1000 毫秒（1秒）后执行回调函数
+        //         setTimeout(function(){
+        //             // 此处若直接使用 this.name，this 指向 window，输出 "iwen"
+        //             // 使用 that.name，that 保存了外层的 this（即 user），输出 "itbaizhan"
+        //             console.log(that.name);
+        //         },3000)
+        //     }
+        // }
+        // // 调用 user 对象的 getName 方法
+        // // 执行后，1秒后在控制台输出 "itbaizhan"
+        // user.getName()
+
+
+        var timer = setTimeout(function(){
+            console.log("hello world");
+        },3000)
+
+        clearInterval(timer)
+    </script>
+</body>
+</html>

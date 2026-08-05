@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<style>
+		/* 设置 someDiv 元素的样式：宽高各 100px，背景色为红色 */
+		#someDiv{
+			width: 100px;
+			height: 100px;
+			background: red;
+		}
+	</style>
+</head>
+<body>
+	<div id="someDiv"></div>
+	<script>
+		/* ============================================
+           JavaScript 定时器 setInterval() 详解
+           ============================================
+           本页面演示 setInterval() 定时器的使用，实现 div 元素的淡出动画效果。
+           
+           一、setInterval() 方法：
+              - 功能：按照指定的时间间隔（毫秒）重复执行回调函数
+              - 语法：setInterval(callback, delay)
+              - 参数：callback 为回调函数，delay 为间隔毫秒数
+              - 返回值：定时器ID（用于清除定时器）
+           
+           二、clearInterval() 方法：
+              - 功能：取消由 setInterval() 设置的定时器
+              - 语法：clearInterval(timerId)
+              - 参数：timerId 为 setInterval() 返回的定时器ID
+           
+           三、淡出动画原理：
+              - 通过不断减少元素的 opacity（透明度）值实现淡出效果
+              - opacity 取值范围：0（完全透明）~ 1（完全不透明）
+           ============================================ */
+
+		// 通过 id 获取 div 元素，用于后续操作其透明度
+		var div = document.getElementById('someDiv');
+		// 初始化透明度为 1（完全不透明）
+		var opacity = 1;
+		// 使用 setInterval 设置定时器，每 60 毫秒执行一次回调函数
+		// fader 保存定时器ID，用于后续清除定时器
+		var fader = setInterval(function() {
+		  // 每次将透明度减少 0.05，实现渐变淡出效果
+		  opacity -= 0.05;
+		  // 判断透明度是否大于 0
+		  if (opacity > 0) {
+		    // 透明度大于 0，设置 div 的透明度，继续淡出
+		    div.style.opacity = opacity;
+		  } else {
+		    // 透明度小于等于 0，淡出完成，清除定时器停止动画
+		    clearInterval(fader);
+		  }
+		}, 60);
+
+	</script>
+</body>
+</html>

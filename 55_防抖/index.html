@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h3{
+            margin-bottom: 500px;
+        }
+    </style>
+</head>
+<body>
+    <h3>防抖</h3>
+    <h3>防抖</h3>
+    <h3>防抖</h3>
+    <h3>防抖</h3>
+    <h3>防抖</h3>
+
+    <script>
+        // 滚动事件（未防抖，频繁触发）
+        window.onscroll = function(){
+            console.log("滚动事件触发");
+        }
+
+        // 滚动处理函数：获取并输出滚动条位置
+        function scrollHandle(){
+            // 获取滚动条位置
+            var scrollTop = document.documentElement.scrollTop;
+            // 输出滚动条位置
+            console.log(scrollTop);
+        }
+
+        // 防抖函数：在连续触发停止后，延迟指定时间才执行一次
+        function debounce(fn, delay){
+            var timer = null;                    // 保存定时器ID
+            return function(){
+                if(timer){
+                    clearTimeout(timer);        // 有新触发，清除上次定时器
+                }
+                timer = setTimeout(fn,delay);   // 重新计时，delay毫秒后执行
+            }
+        }
+        // 重新绑定滚动事件，此时滚动触发的是防抖后的函数
+        window.onscroll = debounce(scrollHandle, 500);
+    </script>
+
+</body>
+</html>
